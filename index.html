@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress"></div>
+
+<header class="navbar">
+
+  <!-- LEFT -->
+  <div class="nav-left">
+    <h1>🛒 Store</h1>
+  </div>
+
+  <!-- CENTER -->
+  <div class="nav-center">
+    <input type="text" placeholder="Search products..." oninput="searchProducts(this.value)">
+  </div>
+
+  <!-- RIGHT -->
+  <div class="nav-right">
+    <a href="cart.html">🛒 <span id="cartCount">0</span></a>
+    <a href="orders.html">📦 Orders</a>
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+
+</header>
+<div id="searchResults" class="search-results"></div>
+<div class="carousel">
+  <img id="slide" src="https://picsum.photos/800/300">
+</div>
+<section class="hero">
+  <h2>Welcome to Premium Store 🛍️</h2>
+  <p>Best products at best prices</p>
+</section>
+
+<select onchange="filterPrice(this.value)">
+  <option value="">All</option>
+  <option value="50">Below ₹50</option>
+  <option value="100">Below ₹100</option>
+</select>
+
+<h2 class="section-title">Our Products</h2>
+
+<div id="products" class="grid"></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+<script>
+checkLogin();
+loadProducts();
+updateCartCount();
+startCarousel();
+</script>
+</body>
+</html>

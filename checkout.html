@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="checkout-box">
+
+  <div id="checkoutProduct" class="checkout-product"></div>
+
+  <h2>Payment 💳</h2>
+
+  <div class="card-preview">
+    <p id="cardType">💳 Card</p>
+    <p id="cardNum">**** **** **** ****</p>
+    <p id="cardName">Your Name</p>
+  </div>
+
+  <input id="name" oninput="updateCard()" placeholder="Card Holder Name">
+  <input id="card" oninput="updateCard()" placeholder="Card Number">
+  <input placeholder="MM/YY">
+  <input placeholder="CVV">
+
+  <button onclick="validatePayment()">Pay Now</button>
+  <div id="loader" class="loader"></div>
+
+  <p style="font-size:0.8rem;color:gray;">
+    🔒 Secure Payment | SSL Protected
+  </p>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+loadCheckout();
+</script>
+
+</body>
+</html>

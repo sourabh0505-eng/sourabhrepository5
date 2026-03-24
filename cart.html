@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h1>🛒 Your Cart</h1>
+  <a href="index.html">← Back</a>
+</header>
+
+<div class="cart-page">
+
+  <!-- LEFT: ITEMS -->
+  <div id="cartContainer" class="cart-container"></div>
+
+  <!-- RIGHT: SUMMARY -->
+  <div class="cart-summary-box">
+    <h2>Order Summary</h2>
+    <input id="coupon" placeholder="Enter coupon code">
+<button onclick="applyCoupon()">Apply</button>
+<p id="couponMsg"></p>
+    <p>Subtotal: ₹<span id="subtotal">0</span></p>
+    <p>Discount: ₹<span id="discount">0</span></p>
+    <p>Tax (5%): ₹<span id="tax">0</span></p>
+
+    <hr>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="goToCheckout()">Checkout 💳</button>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>loadCart()</script>
+
+</body>
+</html>
